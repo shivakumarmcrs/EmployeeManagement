@@ -10,7 +10,7 @@ const api = axios.create({
   }
 });
 
-// Attach token before each request
+
 api.interceptors.request.use(
   (config) => {
     const accessToken = localStorage.getItem('accessToken');
@@ -22,19 +22,21 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Handle response errors
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    // Handle 401 Unauthorized errors
+    
     if (error.response?.status === 401) {
       localStorage.removeItem('accessToken');
       localStorage.removeItem('userData');
       localStorage.removeItem('userRole');
-      window.location.href = '/login'; // Redirect to login
+      window.location.href = '/login'; 
     }
     return Promise.reject(error);
   }
 );
 
 export default api;
+
+

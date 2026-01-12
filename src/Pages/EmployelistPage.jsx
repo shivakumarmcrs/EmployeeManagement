@@ -12,10 +12,10 @@ export default function EmployeeList() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [showBulkDeleteModal, setShowBulkDeleteModal] = useState(false);
   const [showViewModal, setShowViewModal] = useState(false);
-  const [modalMode, setModalMode] = useState('add'); // 'add' or 'edit'
+  const [modalMode, setModalMode] = useState('add'); 
   const [selectedEmployee, setSelectedEmployee] = useState(null);
   const [employeeToDelete, setEmployeeToDelete] = useState(null);
-  const [selectedEmployees, setSelectedEmployees] = useState([]); // For bulk selection
+  const [selectedEmployees, setSelectedEmployees] = useState([]); 
   const [newEmployee, setNewEmployee] = useState({
     fullName: "",
     email: "",
@@ -39,7 +39,7 @@ export default function EmployeeList() {
       setLoading(true);
       const res = await api.get('Employee');
       setData(res.data);
-      setSelectedEmployees([]); // Clear selections when data refreshes
+      setSelectedEmployees([]); 
       setLoading(false);
     } catch (error) {
       alert("Error fetching employees: " + error.message);
@@ -47,7 +47,7 @@ export default function EmployeeList() {
     }
   };
 
-  // Calculate stats
+  
   const totalEmployees = data.length;
   const activeEmployees = data.filter(emp => emp.isActive).length;
   const totalDepartments = [...new Set(data.map(emp => emp.department))].length;
@@ -55,13 +55,13 @@ export default function EmployeeList() {
     ? (data.reduce((acc, emp) => acc + (emp.salary || 0), 0) / data.length).toFixed(2)
     : '0.00';
 
-  // Bulk selection handlers
+  
   const handleSelectAll = () => {
     if (selectedEmployees.length === data.length) {
-      // If all are selected, deselect all
+    
       setSelectedEmployees([]);
     } else {
-      // Select all
+     
       setSelectedEmployees(data.map(emp => emp.id || emp.employeeId));
     }
   };
@@ -87,16 +87,16 @@ export default function EmployeeList() {
   const handleBulkDeleteConfirm = async () => {
     try {
       setBulkDeleting(true);
+     
       
-      // Delete each selected employee
       for (const employeeId of selectedEmployees) {
         await api.delete(`Employee/${employeeId}`);
       }
       
-      // Refresh the employee list
+      
       await fetchData();
       
-      // Close modal
+     
       setShowBulkDeleteModal(false);
       
       alert(`Successfully deleted ${selectedEmployees.length} employee(s)!`);
@@ -108,7 +108,7 @@ export default function EmployeeList() {
     }
   };
 
-  // Handle modal open for Add
+  
   const handleAddEmployee = () => {
     setNewEmployee({
       fullName: "",
@@ -124,7 +124,7 @@ export default function EmployeeList() {
     setShowModal(true);
   };
 
-  // Handle Edit button click
+  
   const handleEditClick = (employee) => {
     setSelectedEmployee(employee);
     setNewEmployee({
@@ -143,19 +143,19 @@ export default function EmployeeList() {
     setShowModal(true);
   };
 
-  // Handle View button click
+  
   const handleViewClick = (employee) => {
     setSelectedEmployee(employee);
     setShowViewModal(true);
   };
 
-  // Handle Delete button click
+  
   const handleDeleteClick = (employee) => {
     setEmployeeToDelete(employee);
     setShowDeleteModal(true);
   };
 
-  // Handle input change
+ 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
     setNewEmployee(prev => ({
@@ -164,13 +164,13 @@ export default function EmployeeList() {
               type === 'number' ? parseFloat(value) || 0 : value
     }));
     
-    // Clear error for this field
+    
     if (formErrors[name]) {
       setFormErrors(prev => ({ ...prev, [name]: '' }));
     }
   };
 
-  // Form validation
+ 
   const validateForm = () => {
     const errors = {};
     
@@ -203,7 +203,7 @@ export default function EmployeeList() {
     return errors;
   };
 
-  // Handle form submit for Add/Edit
+  
   const handleSubmit = async (e) => {
     e.preventDefault();
     
@@ -216,7 +216,7 @@ export default function EmployeeList() {
     try {
       setSubmitting(true);
       
-      // Create employee data
+     
       const employeeData = {
         fullName: newEmployee.fullName,
         email: newEmployee.email,
@@ -228,19 +228,19 @@ export default function EmployeeList() {
       };
       
       if (modalMode === 'add') {
-        // Add new employee
+       
         const response = await api.post('Employee', employeeData);
       } else if (modalMode === 'edit' && selectedEmployee) {
-        // Update existing employee
+       
         const employeeId = selectedEmployee.id || selectedEmployee.employeeId;
         const empid = { employeeId: employeeId };
         const response = await api.put(`Employee`, { ...employeeData, ...empid });
       }
       
-      // Refresh the employee list
+    
       await fetchData();
       
-      // Close modal and reset form
+      
       setShowModal(false);
       setNewEmployee({
         fullName: "",
@@ -278,7 +278,7 @@ export default function EmployeeList() {
     }
   };
 
-  // Handle Delete confirmation
+  
   const handleDeleteConfirm = async () => {
     if (!employeeToDelete) return;
     
@@ -286,13 +286,13 @@ export default function EmployeeList() {
       setDeleting(true);
       const employeeId = employeeToDelete.id || employeeToDelete.employeeId;
       
-      // Delete employee
+    
       await api.delete(`Employee/${employeeId}`);
       
-      // Refresh the employee list
+      
       await fetchData();
       
-      // Close delete modal
+      
       setShowDeleteModal(false);
       setEmployeeToDelete(null);
       
@@ -305,7 +305,7 @@ export default function EmployeeList() {
     }
   };
 
-  // Format date for display
+ 
   const formatDate = (dateString) => {
     if (!dateString) return 'N/A';
     const date = new Date(dateString);
@@ -318,7 +318,7 @@ export default function EmployeeList() {
 
   return (
     <div>
-      {/* Header with Add Button */}
+     
       <div className="flex justify-between items-center mb-8">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Employee Management Dashboard</h1>
@@ -344,7 +344,7 @@ export default function EmployeeList() {
         </div>
       </div>
 
-      {/* Stats Cards */}
+      
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
           <h3 className="text-lg font-semibold text-gray-700 mb-2">Total Employees</h3>
@@ -364,7 +364,7 @@ export default function EmployeeList() {
         </div>
       </div>
 
-      {/* Bulk Actions Bar */}
+     
       {selectedEmployees.length > 0 && (
         <div className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -381,7 +381,7 @@ export default function EmployeeList() {
         </div>
       )}
 
-      {/* Employee Table Section */}
+   
       <div className="bg-white rounded-lg shadow overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
           <h2 className="text-lg font-semibold text-gray-900">Employee List</h2>
@@ -510,7 +510,6 @@ export default function EmployeeList() {
           </div>
         )}
 
-        {/* Table Footer */}
         <div className="px-6 py-4 bg-gray-50 border-t border-gray-200 flex justify-between items-center">
           <span className="text-sm text-gray-600">
             Showing {data.length} employee(s)
@@ -523,7 +522,7 @@ export default function EmployeeList() {
         </div>
       </div>
 
-      {/* Add/Edit Employee Modal */}
+    
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -550,7 +549,7 @@ export default function EmployeeList() {
               </button>
             </div>
 
-            {/* Modal Form */}
+        
             <form onSubmit={handleSubmit} className="p-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Full Name */}
@@ -566,14 +565,14 @@ export default function EmployeeList() {
                     className={`w-full px-3 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                       formErrors.fullName ? 'border-red-500' : 'border-gray-300'
                     }`}
-                    placeholder="John Doe"
+                    placeholder="Enter Full Name"
                   />
                   {formErrors.fullName && (
                     <p className="text-red-500 text-sm mt-1">{formErrors.fullName}</p>
                   )}
                 </div>
 
-                {/* Email */}
+                
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Email Address *
@@ -586,14 +585,14 @@ export default function EmployeeList() {
                     className={`w-full px-3 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                       formErrors.email ? 'border-red-500' : 'border-gray-300'
                     }`}
-                    placeholder="john.doe@company.com"
+                    placeholder="Enter Email Address"
                   />
                   {formErrors.email && (
                     <p className="text-red-500 text-sm mt-1">{formErrors.email}</p>
                   )}
                 </div>
 
-                {/* Department */}
+               
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Department *
@@ -619,7 +618,7 @@ export default function EmployeeList() {
                   )}
                 </div>
 
-                {/* Designation */}
+               
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Designation *
@@ -632,39 +631,42 @@ export default function EmployeeList() {
                     className={`w-full px-3 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                       formErrors.designation ? 'border-red-500' : 'border-gray-300'
                     }`}
-                    placeholder="Software Engineer"
+                    placeholder="Enter Designation"
                   />
                   {formErrors.designation && (
                     <p className="text-red-500 text-sm mt-1">{formErrors.designation}</p>
                   )}
                 </div>
 
-                {/* Salary */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Salary *
-                  </label>
-                  <div className="relative">
-                    <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
-                    <input
-                      type="number"
-                      name="salary"
-                      value={newEmployee.salary}
-                      onChange={handleInputChange}
-                      min="0"
-                      step="0.01"
-                      className={`w-full pl-8 pr-3 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                        formErrors.salary ? 'border-red-500' : 'border-gray-300'
-                      }`}
-                      placeholder="50000"
-                    />
-                  </div>
-                  {formErrors.salary && (
-                    <p className="text-red-500 text-sm mt-1">{formErrors.salary}</p>
-                  )}
-                </div>
+                
+<div>
+  <label className="block text-sm font-medium text-gray-700 mb-2">
+    Salary *
+  </label>
+  <div className="relative">
+    <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+      ₹
+    </span>
+    <input
+      type="number"
+      name="salary"
+      value={newEmployee.salary}
+      onChange={handleInputChange}
+      min="0"
+      step="1"
+      className={`w-full pl-8 pr-3 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+        formErrors.salary ? 'border-red-500' : 'border-gray-300'
+      }`}
+      placeholder="50000"
+    />
+  </div>
+  {formErrors.salary && (
+    <p className="text-red-500 text-sm mt-1">{formErrors.salary}</p>
+  )}
+</div>
 
-                {/* Date of Joining */}
+
+                
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Date of Joining *
@@ -683,7 +685,7 @@ export default function EmployeeList() {
                   )}
                 </div>
 
-                {/* Active Status */}
+              
                 <div className="md:col-span-2 flex items-center mt-4">
                   <input
                     type="checkbox"
@@ -699,7 +701,7 @@ export default function EmployeeList() {
                 </div>
               </div>
 
-              {/* Modal Footer */}
+              
               <div className="flex justify-end gap-3 pt-6 mt-6 border-t">
                 <button
                   type="button"
@@ -723,7 +725,7 @@ export default function EmployeeList() {
         </div>
       )}
 
-      {/* Delete Confirmation Modal */}
+      
       {showDeleteModal && employeeToDelete && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-md">
@@ -770,7 +772,7 @@ export default function EmployeeList() {
         </div>
       )}
 
-      {/* Bulk Delete Confirmation Modal */}
+      
       {showBulkDeleteModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-md">
@@ -817,7 +819,7 @@ export default function EmployeeList() {
         </div>
       )}
 
-      {/* View Employee Details Modal */}
+     
       {showViewModal && selectedEmployee && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
@@ -838,7 +840,7 @@ export default function EmployeeList() {
               </div>
               
               <div className="space-y-6">
-                {/* Personal Info */}
+             
                 <div className="bg-gray-50 rounded-lg p-4">
                   <h3 className="text-lg font-semibold text-gray-800 mb-3">Personal Information</h3>
                   <div className="grid grid-cols-2 gap-4">
@@ -853,7 +855,7 @@ export default function EmployeeList() {
                   </div>
                 </div>
                 
-                {/* Job Info */}
+                
                 <div className="bg-gray-50 rounded-lg p-4">
                   <h3 className="text-lg font-semibold text-gray-800 mb-3">Job Information</h3>
                   <div className="grid grid-cols-2 gap-4">
@@ -869,7 +871,7 @@ export default function EmployeeList() {
                     </div>
                     <div>
                       <p className="text-sm text-gray-600">Salary</p>
-                      <p className="font-medium">${selectedEmployee.salary?.toLocaleString()}</p>
+                      <p className="font-medium">₹{selectedEmployee.salary?.toLocaleString()}</p>
                     </div>
                     <div>
                       <p className="text-sm text-gray-600">Date of Joining</p>
@@ -878,7 +880,7 @@ export default function EmployeeList() {
                   </div>
                 </div>
                 
-                {/* Status */}
+                
                 <div className="bg-gray-50 rounded-lg p-4">
                   <h3 className="text-lg font-semibold text-gray-800 mb-3">Status</h3>
                   <div className="flex items-center gap-3">
@@ -923,3 +925,7 @@ export default function EmployeeList() {
     </div>
   );
 }
+
+
+
+

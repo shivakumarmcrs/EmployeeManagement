@@ -24,7 +24,7 @@ export default function AllReports() {
     salaryExcel: false
   });
 
-  // Generic download function
+  
   const handleDownload = async (endpoint, filename, type) => {
     const loadingKey = `${type}${endpoint.includes('pdf') ? 'Pdf' : 'Excel'}`;
     
@@ -35,7 +35,7 @@ export default function AllReports() {
         responseType: 'blob'
       });
       
-      // Determine content type
+      
       const contentType = response.headers['content-type'];
       let fileExtension = 'pdf';
       
@@ -63,7 +63,7 @@ export default function AllReports() {
     }
   };
 
-  // Report cards data
+  
   const reportTypes = [
     {
       id: 'employee',
@@ -163,7 +163,7 @@ export default function AllReports() {
     }
   ];
 
-  // Check if any loading is in progress
+  
   const isLoading = Object.values(loading).some(value => value === true);
 
   if (isLoading) {
@@ -186,12 +186,12 @@ export default function AllReports() {
           </div>
           <div>
             <h1 className="text-2xl font-bold text-gray-900">Reports Dashboard</h1>
-            <p className="text-gray-600 mt-1">Download comprehensive reports for all system data</p>
+            
           </div>
         </div>
       </div>
 
-      {/* Statistics Section */}
+      
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         <div className="bg-gradient-to-r from-red-500 to-red-600 text-white rounded-lg shadow p-6">
           <div className="flex items-center justify-between">
@@ -231,7 +231,7 @@ export default function AllReports() {
         </div>
       </div>
 
-      {/* Reports Grid */}
+     
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         {reportTypes.map((reportType) => (
           <div key={reportType.id} className="bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden">
@@ -248,7 +248,7 @@ export default function AllReports() {
               </div>
             </div>
             
-            {/* Download Buttons */}
+          
             <div className="p-6">
               <div className="space-y-4">
                 {reportType.endpoints.map((endpoint) => {
@@ -304,7 +304,7 @@ export default function AllReports() {
         ))}
       </div>
 
-      {/* Quick Download All Section */}
+     
       <div className="bg-gradient-to-r from-gray-900 to-gray-800 text-white rounded-lg shadow-lg p-6 mb-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-4">
@@ -319,7 +319,7 @@ export default function AllReports() {
           <div className="flex gap-3">
             <button
               onClick={() => {
-                // Download all PDF reports
+                
                 reportTypes.forEach(reportType => {
                   const pdfEndpoint = reportType.endpoints.find(e => e.type === 'pdf');
                   if (pdfEndpoint) {
@@ -334,7 +334,7 @@ export default function AllReports() {
             </button>
             <button
               onClick={() => {
-                // Download all Excel reports
+               
                 reportTypes.forEach(reportType => {
                   const excelEndpoint = reportType.endpoints.find(e => e.type === 'excel');
                   if (excelEndpoint) {

@@ -17,9 +17,9 @@ import {
   FaFilePdf
 } from "react-icons/fa";
 
-// Import jsPDF
+
 import { jsPDF } from "jspdf";
-// For Excel generation
+
 import * as XLSX from 'xlsx';
 
 export default function PdfGenerator({ employee, onClose }) {
@@ -61,33 +61,33 @@ export default function PdfGenerator({ employee, onClose }) {
     if (!employee) return;
 
     try {
-      // Dynamically import jspdf-autotable
+    
       const autoTable = (await import('jspdf-autotable')).default;
       
       const doc = new jsPDF();
       const stats = calculateAttendanceStats();
       const currentDate = new Date().toLocaleDateString();
 
-      // Title
+      
       doc.setFontSize(20);
       doc.setTextColor(40, 40, 40);
       doc.text("EMPLOYEE REPORT", 105, 20, { align: "center" });
 
-      // Date
+     
       doc.setFontSize(10);
       doc.setTextColor(100, 100, 100);
       doc.text(`Generated on: ${currentDate}`, 105, 30, { align: "center" });
 
-      // Separator line
+      
       doc.setDrawColor(200, 200, 200);
       doc.line(20, 35, 190, 35);
 
-      // Employee Information Section
+     
       doc.setFontSize(16);
       doc.setTextColor(40, 40, 40);
       doc.text("Employee Information", 20, 45);
 
-      // Employee Details Table using autoTable
+      
       autoTable(doc, {
         startY: 50,
         head: [['Field', 'Value']],
@@ -113,7 +113,7 @@ export default function PdfGenerator({ employee, onClose }) {
 
       const finalY = doc.lastAutoTable.finalY + 15;
 
-      // Attendance Statistics
+      
       doc.setFontSize(16);
       doc.text("Attendance Statistics", 20, finalY);
 
@@ -138,7 +138,7 @@ export default function PdfGenerator({ employee, onClose }) {
 
       const attendanceY = doc.lastAutoTable.finalY + 15;
 
-      // Attendance Details
+     
       if (attendance.length > 0) {
         doc.setFontSize(16);
         doc.text("Attendance Details", 20, attendanceY);
@@ -171,7 +171,7 @@ export default function PdfGenerator({ employee, onClose }) {
         });
       }
 
-      // Footer
+     
       const pageCount = doc.internal.getNumberOfPages();
       for (let i = 1; i <= pageCount; i++) {
         doc.setPage(i);
@@ -190,19 +190,19 @@ export default function PdfGenerator({ employee, onClose }) {
         );
       }
 
-      // Save the PDF
+      
       doc.save(`Employee_Report_${employee.employeeId}_${employee.fullName.replace(/\s+/g, '_')}.pdf`);
       setPdfGenerated(true);
       setTimeout(() => setPdfGenerated(false), 3000);
 
     } catch (error) {
       console.error('Error generating PDF:', error);
-      // Fallback to simple PDF without autoTable
+     
       generateSimplePDF();
     }
   };
 
-  // Fallback PDF generation without autoTable
+  
   const generateSimplePDF = () => {
     const doc = new jsPDF();
     const stats = calculateAttendanceStats();
@@ -210,17 +210,17 @@ export default function PdfGenerator({ employee, onClose }) {
     
     let yPos = 20;
 
-    // Title
+   
     doc.setFontSize(20);
     doc.text("EMPLOYEE REPORT", 105, yPos, { align: "center" });
     yPos += 10;
 
-    // Date
+    
     doc.setFontSize(10);
     doc.text(`Generated on: ${currentDate}`, 105, yPos, { align: "center" });
     yPos += 15;
 
-    // Employee Information
+    
     doc.setFontSize(16);
     doc.text("Employee Information", 20, yPos);
     yPos += 10;
@@ -243,7 +243,7 @@ export default function PdfGenerator({ employee, onClose }) {
 
     yPos += employeeDetails.length * 7 + 15;
 
-    // Attendance Statistics
+    
     doc.setFontSize(16);
     doc.text("Attendance Statistics", 20, yPos);
     yPos += 10;
@@ -254,7 +254,7 @@ export default function PdfGenerator({ employee, onClose }) {
     doc.text(`Absent Days: ${stats.absent}`, 20, yPos + 14);
     doc.text(`Attendance %: ${stats.percentage}%`, 20, yPos + 21);
 
-    // Save PDF
+   
     doc.save(`Employee_Report_Simple_${employee.employeeId}.pdf`);
     setPdfGenerated(true);
     setTimeout(() => setPdfGenerated(false), 3000);
@@ -266,10 +266,10 @@ export default function PdfGenerator({ employee, onClose }) {
     const stats = calculateAttendanceStats();
     const currentDate = new Date().toLocaleDateString();
     
-    // Create a new workbook
+    
     const workbook = XLSX.utils.book_new();
     
-    // Employee Details Sheet
+    
     const employeeSheetData = [
       ["EMPLOYEE REPORT", "", "", ""],
       ["Generated on:", currentDate, "", ""],
@@ -295,16 +295,16 @@ export default function PdfGenerator({ employee, onClose }) {
 
     const employeeSheet = XLSX.utils.aoa_to_sheet(employeeSheetData);
     
-    // Set column widths
+    
     const employeeColWidths = [
-      { wch: 20 }, // Column A width
-      { wch: 30 }, // Column B width
-      { wch: 10 }, // Column C width
-      { wch: 10 }  // Column D width
+      { wch: 20 }, 
+      { wch: 30 }, 
+      { wch: 10 }, 
+      { wch: 10 }  
     ];
     employeeSheet['!cols'] = employeeColWidths;
 
-    // Add attendance details sheet if available
+   
     if (attendance.length > 0) {
       const attendanceHeader = [["Date", "Status", "Record ID"]];
       const attendanceData = attendance.map(item => [
@@ -317,20 +317,20 @@ export default function PdfGenerator({ employee, onClose }) {
       const attendanceSheet = XLSX.utils.aoa_to_sheet(attendanceSheetData);
       
       const attendanceColWidths = [
-        { wch: 15 }, // Date column
-        { wch: 12 }, // Status column
-        { wch: 15 }  // Record ID column
+        { wch: 15 }, 
+        { wch: 12 },
+        { wch: 15 } 
       ];
       attendanceSheet['!cols'] = attendanceColWidths;
       
-      // Add sheets to workbook
+      
       XLSX.utils.book_append_sheet(workbook, employeeSheet, "Employee Details");
       XLSX.utils.book_append_sheet(workbook, attendanceSheet, "Attendance Records");
     } else {
       XLSX.utils.book_append_sheet(workbook, employeeSheet, "Employee Report");
     }
 
-    // Generate and download Excel file
+   
     XLSX.writeFile(workbook, `Employee_Report_${employee.employeeId}_${employee.fullName.replace(/\s+/g, '_')}.xlsx`);
     setExcelGenerated(true);
     setTimeout(() => setExcelGenerated(false), 3000);
@@ -349,7 +349,7 @@ export default function PdfGenerator({ employee, onClose }) {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-hidden">
-        {/* Header */}
+       
         <div className="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-3">
@@ -368,7 +368,7 @@ export default function PdfGenerator({ employee, onClose }) {
           </div>
         </div>
 
-        {/* Content */}
+       
         <div className="p-6 overflow-y-auto max-h-[calc(90vh-200px)]">
           {loading ? (
             <div className="flex items-center justify-center py-12">
@@ -379,7 +379,7 @@ export default function PdfGenerator({ employee, onClose }) {
             </div>
           ) : (
             <>
-              {/* Employee Info */}
+             
               <div className="mb-8 p-4 bg-blue-50 rounded-lg">
                 <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
                   <FaUser className="text-blue-600" />
@@ -406,7 +406,7 @@ export default function PdfGenerator({ employee, onClose }) {
                 </div>
               </div>
 
-              {/* Attendance Stats */}
+              
               <div className="mb-8 p-4 bg-green-50 rounded-lg">
                 <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
                   <FaChartBar className="text-green-600" />
@@ -420,7 +420,7 @@ export default function PdfGenerator({ employee, onClose }) {
                 </div>
               </div>
 
-              {/* Attendance Details */}
+              
               {attendance.length > 0 ? (
                 <div className="mb-8">
                   <h3 className="text-lg font-semibold text-gray-800 mb-4">
@@ -467,7 +467,7 @@ export default function PdfGenerator({ employee, onClose }) {
                 </div>
               )}
 
-              {/* Success Messages */}
+            
               {pdfGenerated && (
                 <div className="mb-4 p-4 bg-green-100 border border-green-200 rounded-lg">
                   <p className="text-green-700 font-medium flex items-center gap-2">
@@ -489,7 +489,7 @@ export default function PdfGenerator({ employee, onClose }) {
           )}
         </div>
 
-        {/* Footer Actions */}
+        
         <div className="bg-gray-50 px-6 py-4 border-t">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <button
@@ -525,7 +525,7 @@ export default function PdfGenerator({ employee, onClose }) {
   );
 }
 
-// Helper Components
+
 function InfoRow({ icon: Icon, label, value, className = "" }) {
   return (
     <div className="flex items-center justify-between">

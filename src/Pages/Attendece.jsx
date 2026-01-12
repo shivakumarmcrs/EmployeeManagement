@@ -9,23 +9,21 @@ export default function AttendancePage() {
   const [attendanceList, setAttendanceList] = useState([]);
   const [formData, setFormData] = useState({
     employeeId: '',
-    attendanceDate: new Date().toISOString().split('T')[0], // Today's date
-    status: 'present', // Default status
-    // employee: null // Will be populated when employee is selected
+    attendanceDate: new Date().toISOString().split('T')[0],
+    status: 'present', 
+    
   });
 
   const statusOptions = [
     { value: 'present', label: 'Present', color: 'bg-green-100 text-green-800' },
     { value: 'absent', label: 'Absent', color: 'bg-red-100 text-red-800' },
-    { value: 'late', label: 'Late', color: 'bg-yellow-100 text-yellow-800' },
-    { value: 'half_day', label: 'Half Day', color: 'bg-blue-100 text-blue-800' },
-    { value: 'leave', label: 'Leave', color: 'bg-purple-100 text-purple-800' }
+    
   ];
 
-  // Fetch employees on component mount
+  
   useEffect(() => {
     fetchEmployees();
-    fetchAttendanceRecords();
+    fetchAttendanceRecords(); 
   }, []);
 
   const fetchEmployees = async () => {
@@ -43,11 +41,7 @@ export default function AttendancePage() {
 
   const fetchAttendanceRecords = async () => {
     try {
-      // Assuming you have an endpoint to get attendance records
-      // const response = await api.get('attendance');
-      // setAttendanceList(response.data);
       
-      // For now, we'll set an empty array
       setAttendanceList([]);
     } catch (error) {
       console.error('Error fetching attendance:', error);
@@ -58,7 +52,7 @@ export default function AttendancePage() {
     const { name, value } = e.target;
     
     if (name === 'employeeId') {
-      // Find the selected employee
+      
       const selectedEmployee = employees.find(emp => 
         (emp.id || emp.employeeId) == value
       );
@@ -79,7 +73,7 @@ export default function AttendancePage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Validation
+   
     if (!formData.employeeId) {
       alert('Please select an employee');
       return;
@@ -98,7 +92,7 @@ export default function AttendancePage() {
     try {
       setSubmitting(true);
       
-      // Prepare the data for submission
+      
       const attendanceData = {
         employeeId: parseInt(formData.employeeId),
         attendanceDate: new Date(formData.attendanceDate).toISOString(),
@@ -107,19 +101,19 @@ export default function AttendancePage() {
       
       console.log('Submitting attendance:', attendanceData);
       
-      // Submit to API
+      
       const response = await api.post('attendance', attendanceData);
       console.log('Attendance submitted:', response.data);
       
-      // Reset form
+      
       setFormData({
         employeeId: '',
         attendanceDate: new Date().toISOString().split('T')[0],
         status: 'present',
-        // employee: null
+       
       });
       
-      // Refresh attendance list
+     
       fetchAttendanceRecords();
       
       alert('Attendance recorded successfully!');
@@ -131,7 +125,7 @@ export default function AttendancePage() {
     }
   };
 
-  // Format date for display
+  
   const formatDate = (dateString) => {
     if (!dateString) return '';
     const date = new Date(dateString);
@@ -143,7 +137,7 @@ export default function AttendancePage() {
     });
   };
 
-  // Get status badge
+  
   const getStatusBadge = (status) => {
     const statusOption = statusOptions.find(opt => opt.value === status);
     return (
@@ -155,7 +149,7 @@ export default function AttendancePage() {
 
   return (
     <div className="p-6">
-      {/* Header */}
+     
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
           <div className="p-2 bg-blue-100 rounded-lg">
@@ -169,7 +163,7 @@ export default function AttendancePage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Left Column: Attendance Form */}
+       
         <div className="bg-white rounded-xl shadow-lg p-6">
           <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
             <FaCalendarAlt className="text-blue-500" />
@@ -177,7 +171,7 @@ export default function AttendancePage() {
           </h2>
           
           <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Employee Selection */}
+           
             <div className="space-y-2">
               <label className="block text-sm font-medium text-gray-700">
                 <FaUser className="inline mr-2 text-gray-500" />
@@ -202,7 +196,7 @@ export default function AttendancePage() {
                 ))}
               </select>
               
-              {/* Show selected employee info */}
+             
               {formData.employee && (
                 <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
                   <p className="text-sm text-blue-800">
@@ -215,7 +209,7 @@ export default function AttendancePage() {
               )}
             </div>
 
-            {/* Attendance Date */}
+            
             <div className="space-y-2">
               <label className="block text-sm font-medium text-gray-700">
                 <FaCalendarAlt className="inline mr-2 text-gray-500" />
@@ -234,7 +228,7 @@ export default function AttendancePage() {
               </p>
             </div>
 
-            {/* Status Selection */}
+            
             <div className="space-y-2">
               <label className="block text-sm font-medium text-gray-700">
                 Attendance Status *
@@ -262,7 +256,7 @@ export default function AttendancePage() {
               </div>
             </div>
 
-            {/* Submit Button */}
+           
             <button
               type="submit"
               disabled={submitting || loading}

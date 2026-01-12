@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { FaUser, FaEye, FaEyeSlash, FaLock, FaBuilding } from 'react-icons/fa';
-import axios from '../../service/apii';
+
+import axios from '../../service/api';
+
 import { useNavigate } from 'react-router-dom';
 
 const LoginForm = () => {
@@ -29,7 +31,7 @@ const LoginForm = () => {
     setLoading(true);
     setError('');
 
-    // Basic validation
+  
     if (!formData.email || !formData.password) {
       setError('Please fill in all fields');
       setLoading(false);
@@ -40,12 +42,12 @@ const LoginForm = () => {
       const res = await axios.post("auth/login/", formData);
       const accessToken = res.data.token;
       
-      // Store tokens and user data
+      
       localStorage.setItem("accessToken", accessToken);
       
     
       
-      // Redirect to dashboard
+      
       navigate('/admin');
       
     } catch (error) {
@@ -62,7 +64,7 @@ const LoginForm = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
-        {/* Header */}
+        
         <div className="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-8 text-center">
           <div className="flex justify-center mb-4">
             <FaBuilding className="text-4xl" />
@@ -71,7 +73,7 @@ const LoginForm = () => {
           <p className="text-blue-100">Sign in to access your dashboard</p>
         </div>
 
-        {/* Login Form */}
+        
         <div className="p-8">
           {error && (
             <div className="mb-6 p-3 bg-red-50 border border-red-200 rounded-lg">
@@ -80,7 +82,7 @@ const LoginForm = () => {
           )}
 
           <form onSubmit={handleLogin} className="space-y-6">
-            {/* Email Field */}
+           
             <div className="space-y-2">
               <label className="block text-sm font-medium text-gray-700">
                 Email Address
@@ -102,7 +104,6 @@ const LoginForm = () => {
               </div>
             </div>
 
-            {/* Password Field */}
             <div className="space-y-2">
               <div className="flex justify-between items-center">
                 <label className="block text-sm font-medium text-gray-700">
@@ -146,29 +147,9 @@ const LoginForm = () => {
               </div>
             </div>
 
-            {/* Remember Me & Forgot Password */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center">
-                <input
-                  id="remember-me"
-                  name="remember-me"
-                  type="checkbox"
-                  className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                />
-                <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700">
-                  Remember me
-                </label>
-              </div>
-              <button
-                type="button"
-                onClick={() => navigate('/forgot-password')}
-                className="text-sm text-blue-600 hover:text-blue-800 transition duration-200"
-              >
-                Forgot password?
-              </button>
-            </div>
+        
 
-            {/* Login Button */}
+            
             <button
               type="submit"
               disabled={loading}
@@ -187,6 +168,12 @@ const LoginForm = () => {
               )}
             </button>
           </form>
+          <button
+  onClick={() => navigate("/register")}
+  className="text-blue-600 hover:underline"
+>
+  Create new account
+</button>
 
          
           <div className="mt-8 pt-6 border-t border-gray-200">
@@ -202,3 +189,7 @@ const LoginForm = () => {
 };
 
 export default LoginForm;
+
+
+
+

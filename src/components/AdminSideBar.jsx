@@ -19,11 +19,10 @@ const Sidebar = ({ closeSidebar }) => {
   const navigationItems = [
     { name: 'Dashboard', path: '/admin/dashboard', icon: Home, active: false },
     { name: 'Employees', path: '/admin/employees', icon: Users, active: true },
-    // { name: 'Departments', path: '/admin/departments', icon: Building, active: false },
+    
     { name: 'Reports', path: '/admin/reports', icon: BarChart3, active: false },
     { name: 'Attendance', path: '/admin/attedence', icon: FileText, active: false },
-    // { name: 'Settings', path: '/admin/settings', icon: Settings, active: false },
-    // { name: 'Help', path: '/admin/help', icon: HelpCircle, active: false },
+    
   ];
 
   const handleLogout = () => {
@@ -35,12 +34,12 @@ const Sidebar = ({ closeSidebar }) => {
 
   return (
     <div className="h-full flex flex-col bg-white">
-      {/* Logo Section - Matching your screenshot */}
+     
       <div className="flex items-center justify-center h-16 px-4 border-b">
-        <h1 className="text-xl font-bold text-gray-900">Admin Panel</h1>
+        <h1 className="text-xl font-bold text-gray-900"></h1>
       </div>
 
-      {/* Navigation Items - Checkbox style like screenshot */}
+      
       <nav className="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
         {navigationItems.map((item) => (
           <NavLink
@@ -68,18 +67,11 @@ const Sidebar = ({ closeSidebar }) => {
         ))}
       </nav>
 
-      {/* User Info & Logout - Matching your screenshot */}
+      
       <div className="border-t p-4 bg-gray-50">
         <div className="flex items-center px-2 py-3 mb-4">
-          <div className="flex-shrink-0">
-            <div className="h-10 w-10 rounded-full bg-gray-300 flex items-center justify-center">
-              <span className="text-gray-600 font-semibold">AU</span>
-            </div>
-          </div>
-          <div className="ml-3">
-            <p className="text-sm font-medium text-gray-900">Admin User</p>
-            <p className="text-xs text-gray-500">AdminUser</p>
-          </div>
+        
+          
         </div>
         <button
           onClick={handleLogout}
